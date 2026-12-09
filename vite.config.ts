@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig(({ command }) => ({
   base: command === 'build'
-    ? '/Multi_Tanent_Ecommerce_Soltanix/'
+    ? '/Soltanix/'
     : '/',
 
   plugins: [
