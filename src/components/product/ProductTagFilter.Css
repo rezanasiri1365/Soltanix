@@ -1,0 +1,31 @@
+
+.product-tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  direction: rtl;
+  margin-bottom: 24px;
+}
+
+.product-tag-filter button {
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #444;
+  padding: 9px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.product-tag-filter button:hover {
+  border-color: #26a6d1;
+  color: #26a6d1;
+}
+
+.product-tag-filter button.active {
+  background: #26a6d1;
+  color: #fff;
+  border-color: #26a6d1;
+}

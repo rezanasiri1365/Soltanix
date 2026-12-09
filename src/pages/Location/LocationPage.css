@@ -1,0 +1,249 @@
+
+.location-page {
+  min-height: 100vh;
+  background: #f4f7f8;
+  padding: 35px 16px;
+  font-family: inherit;
+}
+
+.location-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.location-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.location-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border-radius: 18px;
+  background: #16845b;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.location-header h1 {
+  font-size: 23px;
+  color: #263238;
+  margin-bottom: 10px;
+}
+
+.location-header p {
+  color: #78858b;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.location-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #e8edef;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+}
+
+.location-panel-title h2 {
+  font-size: 18px;
+  color: #263238;
+  margin-bottom: 8px;
+}
+
+.location-panel-title p {
+  color: #899399;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.location-map {
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9f0ed;
+  border: 1px solid #dfe9e4;
+}
+
+.map-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, #e8f2ed, #dcece5);
+}
+
+.map-pin {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.map-placeholder h3 {
+  color: #276c50;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.map-placeholder p {
+  color: #687d73;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.gps-button {
+  width: 100%;
+  margin: 15px 0 22px;
+  padding: 13px;
+  border: 1px solid #16845b;
+  border-radius: 10px;
+  background: #eff8f3;
+  color: #16845b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gps-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gps-button span {
+  font-size: 19px;
+  margin-left: 8px;
+}
+
+.location-form label {
+  display: block;
+  font-size: 13px;
+  color: #37474f;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.location-form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+  padding: 13px;
+  border: 1px solid #dce3e6;
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.location-form textarea:focus {
+  border-color: #16845b;
+  box-shadow: 0 0 0 3px rgba(22,132,91,0.08);
+}
+
+.coordinates {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 9px;
+  background: #f2f7f4;
+  color: #387357;
+  font-size: 11px;
+  direction: ltr;
+  text-align: left;
+}
+
+.location-message {
+  color: #16845b;
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.save-location-button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #16845b;
+  color: white;
+  padding: 15px;
+  margin-top: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-location-button:hover {
+  background: #116b49;
+}
+
+.location-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #a0aaae;
+  font-size: 12px;
+  margin: 22px 0;
+}
+
+.location-divider::before,
+.location-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e8edef;
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3e6;
+  border-radius: 10px;
+  background: white;
+  color: #37474f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #f7f9fa;
+}
+
+.location-footer {
+  text-align: center;
+  color: #9aa4a9;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .location-page {
+    padding: 20px 12px;
+  }
+
+  .location-panel {
+    padding: 17px;
+  }
+
+  .location-header h1 {
+    font-size: 19px;
+  }
+
+  .location-map {
+    height: 220px;
+  }
+}

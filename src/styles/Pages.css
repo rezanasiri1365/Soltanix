@@ -1,0 +1,46 @@
+
+.page-container {
+  direction: rtl;
+  width: 100%;
+  max-width: 1400px;
+  min-height: 400px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #263746;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #263746;
+}
+
+.page-description {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.page-section {
+  background: #ffffff;
+  border: 1px solid #e8edf1;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 14px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  .page-section {
+    padding: 16px;
+  }
+}

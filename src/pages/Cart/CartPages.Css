@@ -1,0 +1,26 @@
+
+
+@import "../../styles/Pages.css";
+
+.cart-empty {
+  background: #fff;
+  border: 1px solid #e8edf1;
+  border-radius: 14px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.cart-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.cart-empty h2 {
+  color: #263746;
+  font-size: 19px;
+}

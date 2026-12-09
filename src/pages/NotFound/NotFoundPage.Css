@@ -1,0 +1,50 @@
+
+@import "../../styles/Pages.css";
+
+.not-found-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+}
+
+.not-found-content {
+  text-align: center;
+}
+
+.not-found-content h1 {
+  color: #ef4056;
+  font-size: 100px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.not-found-content h2 {
+  color: #263746;
+  font-size: 23px;
+}
+
+.not-found-content p {
+  color: #718096;
+  line-height: 2;
+}
+
+.back-home-button {
+  display: inline-block;
+  background: #263746;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 25px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.back-home-button:hover {
+  background: #16a085;
+}
+
+@media (max-width: 600px) {
+  .not-found-content h1 {
+    font-size: 72px;
+  }
+}

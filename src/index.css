@@ -1,0 +1,36 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    direction: rtl;
+}
+
+body {
+    margin: 0;
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    background: #f5f6f8;
+    color: #263746;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.site-footer {
+    margin-top: 50px;
+    padding: 30px 0;
+    background: #263746;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}

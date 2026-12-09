@@ -1,0 +1,175 @@
+
+.home-page {
+  direction: rtl;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #263746;
+}
+
+/* Discount Banner */
+
+.discount-banner {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  padding: 20px 35px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #263746, #16a085);
+  color: #fff;
+  margin-bottom: 28px;
+}
+
+.discount-banner h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+.discount-banner p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Section Header */
+
+.section-header {
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.section-header p {
+  color: #718096;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Stores */
+
+.stores-section {
+  margin-bottom: 30px;
+}
+
+.stores-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.store-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: right;
+  padding: 16px;
+  border: 1px solid #e8edf1;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: inherit;
+}
+
+.store-card:hover {
+  border-color: #16a085;
+  transform: translateY(-2px);
+}
+
+.store-card.selected {
+  border: 2px solid #ef4056;
+  background: #fff8f9;
+}
+
+.store-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f5f6f8;
+}
+
+.store-info {
+  min-width: 0;
+}
+
+.store-info h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.store-info > span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.store-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+.store-tag {
+  display: inline-block;
+  margin-top: 8px;
+  color: #16a085;
+  font-size: 11px;
+}
+
+/* Slider */
+
+.home-slider-section {
+  margin-bottom: 35px;
+}
+
+/* Products */
+
+.home-products-section {
+  margin-bottom: 35px;
+}
+
+.products-placeholder {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px dashed #cbd5e0;
+  border-radius: 12px;
+  background: #fff;
+  color: #718096;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .stores-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page {
+    padding: 12px;
+  }
+
+  .stores-list {
+    grid-template-columns: 1fr;
+  }
+
+  .discount-banner {
+    padding: 20px;
+    min-height: 100px;
+  }
+
+  .discount-banner h2 {
+    font-size: 19px;
+  }
+}
