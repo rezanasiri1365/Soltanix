@@ -1,0 +1,19 @@
+
+@import "../../styles/Pages.css";
+
+.store-page .store-content {
+  margin-top: 24px;
+}
+
+.store-placeholder {
+  min-height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 1px dashed #cbd5e0;
+  border-radius: 12px;
+  color: #718096;
+  text-align: center;
+  padding: 20px;
+}
