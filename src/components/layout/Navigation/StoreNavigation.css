@@ -1,90 +1,342 @@
 
+/* =========================================
+   STORE NAVIGATION
+========================================= */
+
 .store-navigation {
-    background: #f7f8fa;
-    border-bottom: 1px solid #e8e8e8;
+    width: 100%;
     position: relative;
-    z-index: 90;
+    z-index: 110;
+    background: #ffffff;
+    border-bottom: 1px solid #e6ece8;
+    font-family: inherit;
+    direction: rtl;
 }
 
-.store-tabs {
+.store-navigation > .container {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 52px;
+    flex-direction: column;
 }
 
-.store-tab {
+/* =========================================
+   MAIN TABS - LEVEL 1
+========================================= */
+
+.store-main-tabs {
+    min-height: 58px;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+/* Main tab */
+
+.store-main-tab {
+    position: relative;
+    min-width: 150px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 0 20px;
+
     border: none;
     background: transparent;
-    color: #555;
-    padding: 12px 22px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 8px 8px 0 0;
-    transition: all 0.2s ease;
-}
 
-.store-tab:hover {
-    background: #edf5f1;
-    color: #16845b;
-}
-
-.store-tab.active {
-    background: #16845b;
-    color: #fff;
-    font-weight: 600;
-}
-
-.store-tab-icon {
-    margin-left: 8px;
-}
-
-.other-stores {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 14px 0 18px;
-    border-top: 1px solid #e8e8e8;
-}
-
-.other-store-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    color: #444;
+    color: #64746a;
     font-family: inherit;
     font-size: 13px;
+    font-weight: 600;
+
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.other-store-item:hover {
-    border-color: #16845b;
-    color: #16845b;
-    background: #f0f8f4;
+.store-main-tab:hover {
+    color: #16834c;
+    background: #f7faf8;
 }
 
-@media (max-width: 600px) {
-    .store-tabs {
-        gap: 4px;
+.store-main-tab.active {
+    color: #147c48;
+    background: #f2f8f4;
+}
+
+.store-main-tab:focus-visible {
+    outline: 2px solid #16834c;
+    outline-offset: -3px;
+}
+
+/* Main tab icon */
+
+.store-main-tab-icon {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #edf4ef;
+    color: #16834c;
+
+    font-size: 19px;
+    transition: all 0.2s ease;
+}
+
+.store-main-tab.active .store-main-tab-icon {
+    background: #dff0e4;
+    color: #147c48;
+}
+
+/* Main tab counter */
+
+.store-main-tab-count {
+    min-width: 21px;
+    height: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 6px;
+    border-radius: 20px;
+
+    background: #e8f3eb;
+    color: #16834c;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Active indicator */
+
+.store-tab-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 18px;
+    left: 18px;
+
+    height: 3px;
+
+    background: #16834c;
+    border-radius: 4px 4px 0 0;
+}
+
+/* =========================================
+   SUB TABS - LEVEL 2
+========================================= */
+
+.store-sub-tabs-wrapper {
+    width: 100%;
+    background: #f7faf8;
+    border-bottom: 1px solid #e7eee8;
+
+    animation: storeSubTabsShow 0.22s ease;
+}
+
+.store-sub-tabs {
+    min-height: 53px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 9px 0;
+}
+
+/* Sub tab */
+
+.store-sub-tab {
+    min-height: 35px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 0 15px;
+
+    border: 1px solid #e3ebe5;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #64746a;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.store-sub-tab:hover {
+    color: #16834c;
+    border-color: #b9d9c2;
+    background: #f0f8f2;
+}
+
+.store-sub-tab.active {
+    color: #147c48;
+    background: #e8f5ec;
+    border-color: #b9dcc3;
+
+    font-weight: 700;
+
+    box-shadow: 0 2px 6px rgba(22, 131, 76, 0.06);
+}
+
+.store-sub-tab:focus-visible {
+    outline: 2px solid #16834c;
+    outline-offset: 2px;
+}
+
+/* Sub tab name */
+
+.store-sub-tab-name {
+    white-space: nowrap;
+}
+
+/* Selected indicator */
+
+.store-sub-tab-check {
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #d3ebda;
+    color: #147c48;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Empty state */
+
+.store-sub-tabs-empty {
+    padding: 10px 15px;
+    color: #89968d;
+    font-size: 12px;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes storeSubTabsShow {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
     }
 
-    .store-tab {
-        flex: 1;
-        padding: 12px 6px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .store-main-tabs {
+        min-height: 54px;
+    }
+
+    .store-main-tab {
+        min-width: 135px;
+        padding: 0 13px;
         font-size: 12px;
     }
 
-    .other-stores {
-        flex-direction: column;
+    .store-sub-tabs {
+        gap: 7px;
     }
 
-    .other-store-item {
-        width: 100%;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .store-main-tabs {
+        min-height: 51px;
+        gap: 3px;
     }
+
+    .store-main-tab {
+        flex: 1;
+        min-width: 0;
+        padding: 0 8px;
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .store-main-tab-icon {
+        width: 25px;
+        height: 25px;
+        font-size: 16px;
+    }
+
+    .store-main-tab-count {
+        min-width: 18px;
+        height: 18px;
+        font-size: 10px;
+    }
+
+    .store-sub-tabs {
+        min-height: auto;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 10px 0;
+
+        scrollbar-width: thin;
+        scrollbar-color: #cbd9ce transparent;
+    }
+
+    .store-sub-tab {
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .store-main-tab,
+    .store-sub-tab,
+    .store-main-tab-icon {
+        transition: none;
+    }
+
+    .store-sub-tabs-wrapper {
+        animation: none;
+    }
+
 }

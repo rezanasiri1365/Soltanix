@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getStoreNavigation } from "../../../data/navigation";
 import type { NavigationItem } from "../../../data/navigation";
-import { useStore } from "../../../context/StoreContext";
+import { useStore } from "../../../Context/StoreContext";
 import "./Navbar.css";
 
 
@@ -13,8 +13,7 @@ export default function Navbar() {
 
   const [openCategory, setOpenCategory] = useState<number | null>(null);
 
-  const getCategoryLink = (category: NavigationItem) =>
-    `/store/${activeStoreId}/category/${category.slug}`;
+  const getCategoryLink = (category: NavigationItem) =>    `/store/${activeStoreId}/category/${category.slug}`;
 
   return (
     <nav className="main-navbar" dir="rtl">

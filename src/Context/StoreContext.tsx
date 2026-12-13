@@ -18,28 +18,13 @@ const StoreContext = createContext<StoreContextType | undefined>(
 );
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [activeStoreId, setActiveStoreId] = useState<number>(1);
-
-  const availableStore = stores.some(
-    store => store.id === activeStoreId && store.isActive
+  const [activeStoreId, setActiveStoreId] = useState<number>(
+    stores.find(store => store.id === 1 && store.isActive)?.id ?? 1
   );
-
-  const changeStore = (storeId: number) => {
-    const selectedStore = stores.find(
-      store => store.id === storeId && store.isActive
-    );
-
-    if (selectedStore) {
-      setActiveStoreId(storeId);
-    }
-  };
 
   return (
     <StoreContext.Provider
-      value={{
-        activeStoreId,
-        setActiveStoreId: changeStore
-      }}
+      value={{ activeStoreId, setActiveStoreId }}
     >
       {children}
     </StoreContext.Provider>
@@ -50,7 +35,7 @@ export function useStore() {
   const context = useContext(StoreContext);
 
   if (!context) {
-    throw new Error("useStore must be used inside StoreProvider");
+    throw new Error("useStore must be used within StoreProvider");
   }
 
   return context;

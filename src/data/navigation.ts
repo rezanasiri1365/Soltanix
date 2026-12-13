@@ -18,7 +18,6 @@ export interface StoreNavigation {
 
 // منوهای اختصاصی فروشگاه‌ها
 export const navigation: StoreNavigation[] = [
-  // 1. سوپرمارکت سلطانی
   {
     storeId: 1,
     storeSlug: "soltani",
@@ -99,7 +98,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 2. هایپرمارکت ایرانیان
   {
     storeId: 2,
     storeSlug: "iranian-hyper",
@@ -147,7 +145,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 3. سوپرمارکت بهار
   {
     storeId: 3,
     storeSlug: "bahar",
@@ -194,7 +191,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 4. خواربارفروشی گلستان
   {
     storeId: 4,
     storeSlug: "golestan",
@@ -242,7 +238,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 5. سوپرمارکت شهروند
   {
     storeId: 5,
     storeSlug: "shahrvand",
@@ -290,7 +285,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 6. لبنیات و مواد غذایی صباح
   {
     storeId: 6,
     storeSlug: "sabah",
@@ -338,7 +332,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 7. پروتئینی نمونه
   {
     storeId: 7,
     storeSlug: "nemoneh",
@@ -386,7 +379,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 8. میوه‌فروشی بهشتی
   {
     storeId: 8,
     storeSlug: "beheshti",
@@ -433,7 +425,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 9. سوپرمارکت الماس
   {
     storeId: 9,
     storeSlug: "almas",
@@ -480,7 +471,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 10. خواربارفروشی امین
   {
     storeId: 10,
     storeSlug: "amin",
@@ -527,7 +517,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 11. سوپرمارکت سبزینه
   {
     storeId: 11,
     storeSlug: "sabzineh",
@@ -573,7 +562,6 @@ export const navigation: StoreNavigation[] = [
     ]
   },
 
-  // 12. هایپرمارکت خانواده
   {
     storeId: 12,
     storeSlug: "khanevadeh",

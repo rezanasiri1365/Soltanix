@@ -1,14 +1,13 @@
-
+import { StoreProvider } from "./Context/StoreContext";
 import AppRoutes from "./routes/AppRoutes";
-import { StoreProvider } from "./context/StoreContext";
-import "./App.css";
 
+import "./App.css";
 function App() {
-  return (
-    <StoreProvider>
-      <AppRoutes />
-    </StoreProvider>
-  );
+    return (
+        <StoreProvider>
+            <AppRoutes />
+        </StoreProvider>
+    );
 }
 
 export default App;

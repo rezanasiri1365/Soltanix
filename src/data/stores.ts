@@ -21,7 +21,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "برگزیده در کیفیت",
     logo: "/images/stores/soltani.png",
-    isActive: false
+    isActive: true
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "پرفروش",
     logo: "/images/stores/iranian-hyper.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 3,
@@ -43,7 +43,7 @@ export const stores: Store[] = [
     deliveryTime: 30,
     tag: "تازه و باکیفیت",
     logo: "/images/stores/bahar.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 4,
@@ -54,7 +54,7 @@ export const stores: Store[] = [
     deliveryTime: 45,
     tag: "قیمت مناسب",
     logo: "/images/stores/golestan.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 5,
@@ -65,7 +65,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "تنوع محصولات",
     logo: "/images/stores/shahrvand.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 6,
@@ -76,7 +76,7 @@ export const stores: Store[] = [
     deliveryTime: 25,
     tag: "محصولات تازه",
     logo: "/images/stores/sabah.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 7,
@@ -87,7 +87,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "کیفیت ممتاز",
     logo: "/images/stores/nemoneh.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 8,
@@ -98,7 +98,7 @@ export const stores: Store[] = [
     deliveryTime: 30,
     tag: "تازه‌چین",
     logo: "/images/stores/beheshti.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 9,
@@ -109,7 +109,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "محبوب",
     logo: "/images/stores/almas.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 10,
@@ -120,7 +120,7 @@ export const stores: Store[] = [
     deliveryTime: 45,
     tag: "اقتصادی",
     logo: "/images/stores/amin.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 11,
@@ -131,7 +131,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "سلامت‌محور",
     logo: "/images/stores/sabzineh.png",
-    isActive: true,
+    isActive: true
   },
   {
     id: 12,
@@ -142,6 +142,6 @@ export const stores: Store[] = [
     deliveryTime: 50,
     tag: "سبد خرید کامل",
     logo: "/images/stores/khanevadeh.png",
-    isActive: true,
-  },
+    isActive: true
+  }
 ];

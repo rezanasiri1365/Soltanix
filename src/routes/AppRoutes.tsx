@@ -8,6 +8,7 @@ import HomePages from "../pages/Home/HomePages";
 import StorePage from "../pages/Store/StorePage";
 import ProductDetailsPage from "../pages/Product/ProductDetailspage";
 import CartPages from "../pages/Cart/CartPages";
+import CategoryPage from "../pages/Category/CategoryPage";
 import NotFoundPage from "../pages/NotFound/NotFoundPage";
 
 function AppRoutes() {
@@ -19,8 +20,20 @@ function AppRoutes() {
       {/* Layout مشترک فروشگاه */}
       <Route element={<MainLayout />}>
         <Route path="/home" element={<HomePages />} />
+
         <Route path="/store/:storeId" element={<StorePage />} />
-        <Route path="/product/:productId" element={<ProductDetailsPage />} />
+
+        {/* صفحه محصولات هر دسته‌بندی */}
+        <Route
+          path="/store/:storeId/category/:categorySlug"
+          element={<CategoryPage />}
+        />
+
+        <Route
+          path="/product/:productId"
+          element={<ProductDetailsPage />}
+        />
+
         <Route path="/cart" element={<CartPages />} />
       </Route>
 
