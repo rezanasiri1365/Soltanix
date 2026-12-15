@@ -1,0 +1,105 @@
+
+.product-categories {
+    width: 100%;
+    padding: 28px 0;
+    background: #fff;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+.product-categories *,
+.product-categories *::before,
+.product-categories *::after {
+    box-sizing: border-box;
+}
+
+.product-categories .container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.product-categories .product-categories-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.product-categories .product-categories-header h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #252525;
+}
+
+.product-categories .product-categories-header span {
+    font-size: 13px;
+    color: #888;
+}
+
+.product-categories .product-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.product-categories a.product-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px 8px;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    text-decoration: none !important;
+    color: #333 !important;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.product-categories .product-category-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #159b78;
+    background: #eaf7f2;
+}
+
+.product-categories .product-category-card span {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+.product-categories a.product-category-card:hover {
+    border-color: #159b78;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 992px) {
+    .product-categories .product-categories-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .product-categories .container {
+        padding: 0 12px;
+    }
+
+    .product-categories .product-categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}

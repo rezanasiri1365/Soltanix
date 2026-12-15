@@ -14,6 +14,8 @@ import { useStore } from "../../Context/StoreContext";
 
 import Slider from "../../components/common/Slider/Slider";
 import ProductTagSlider from "../../components/product/ProductTagSlider";
+import ProductCategories from  "../../components/product/ProductCategories";
+
 
 import "./HomePage.css";
 
@@ -77,7 +79,7 @@ function HomePages() {
                     <span>{locationMessage}</span>
                 )}
             </div>
-
+            <ProductCategories />
             {/* بنر تخفیف */}
             <section className="discount-banner">
                 <div className="discount-banner-content">
@@ -93,24 +95,18 @@ function HomePages() {
 
                 <div className="section-header">
                     <h2>
-                        {selectedStore
-                            ? `پیشنهادهای ${selectedStore.name}`
-                            : "پیشنهادهای ویژه"}
+                        {selectedStore ? `پیشنهادهای ${selectedStore.name}` : "پیشنهادهای ویژه"}
                     </h2>
                 </div>
-
                 <Slider slides={selectedSlider?.slides ?? []} />
-
             </section>
 
             {/* اسلایدر محصولات بر اساس تگ */}
             <section className="home-products-section">
-
                 <div className="section-header">
                     <h2>
                         محصولات {selectedStore?.name ?? ""}
                     </h2>
-
                     <p>
                         محصولات منتخب فروشگاه را مشاهده کنید
                     </p>

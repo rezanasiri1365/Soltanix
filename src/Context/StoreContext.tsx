@@ -13,9 +13,7 @@ interface StoreContextType {
   setActiveStoreId: (storeId: number) => void;
 }
 
-const StoreContext = createContext<StoreContextType | undefined>(
-  undefined
-);
+const StoreContext = createContext<StoreContextType | undefined>(  undefined );
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [activeStoreId, setActiveStoreId] = useState<number>(
