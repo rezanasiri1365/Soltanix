@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { stores } from "../../../data/stores";
 import { useStore } from "../../../Context/StoreContext";
@@ -7,47 +8,60 @@ import { useStore } from "../../../Context/StoreContext";
 import "./StoreNavigation.css";
 
 export default function StoreNavigation() {
+    const navigate = useNavigate();
 
     const { activeStoreId, setActiveStoreId } = useStore();
 
     const [showOtherStores, setShowOtherStores] = useState(false);
 
     // فروشگاه اصلی
-    const mainStore = stores.find(store => store.id === 1);
+    const mainStore = stores.find(
+        store => store.id === 1 && store.isActive
+    );
 
     // سایر فروشگاه‌های فعال
     const otherStores = stores.filter(
         store => store.isActive && store.id !== 1
     );
 
-    // آیا یکی از فروشگاه‌های دیگر فعال است؟
+    // وضعیت انتخاب فروشگاه‌های دیگر
     const isOtherStoreActive = activeStoreId !== 1;
 
-    // انتخاب فروشگاه سلطانی
+    // انتخاب فروشگاه اصلی
     const handleMainStore = () => {
-        if (mainStore) {
-            setActiveStoreId(mainStore.id);
-        }
+        if (!mainStore) return;
+
+        setActiveStoreId(mainStore.id);
 
         setShowOtherStores(false);
+
+        navigate(`/store/${mainStore.id}`);
     };
 
-    // نمایش تب‌های سایر فروشگاه‌ها
+    // نمایش سایر فروشگاه‌ها
     const handleOtherStores = () => {
         setShowOtherStores(true);
     };
 
     // انتخاب فروشگاه دیگر
     const handleStoreSelect = (storeId: number) => {
-        setActiveStoreId(storeId);
+        const selectedStore = stores.find(
+            store => store.id === storeId && store.isActive
+        );
+
+        if (!selectedStore) return;
+
+        setActiveStoreId(selectedStore.id);
+
         setShowOtherStores(true);
+
+        navigate(`/store/${selectedStore.id}`);
     };
 
     const showSubTabs = showOtherStores || isOtherStoreActive;
 
     return (
         <section className="store-navigation" dir="rtl">
-
             <div className="container">
 
                 {/* سطح اول: تب‌های اصلی */}
@@ -96,19 +110,17 @@ export default function StoreNavigation() {
 
                 </div>
 
-                {/* سطح دوم: زیرتب‌های فروشگاه‌ها */}
+                {/* سطح دوم: زیرتب فروشگاه‌ها */}
                 {showSubTabs && (
                     <div
                         id="other-stores-tabs"
                         className="store-sub-tabs-wrapper"
                     >
-
                         <div
                             className="store-sub-tabs"
                             role="tablist"
                             aria-label="انتخاب فروشگاه"
                         >
-
                             {otherStores.map(store => (
                                 <button
                                     key={store.id}
@@ -126,7 +138,6 @@ export default function StoreNavigation() {
                                         handleStoreSelect(store.id)
                                     }
                                 >
-
                                     <span className="store-sub-tab-name">
                                         {store.name}
                                     </span>
@@ -136,7 +147,6 @@ export default function StoreNavigation() {
                                             ✓
                                         </span>
                                     )}
-
                                 </button>
                             ))}
 
@@ -145,14 +155,11 @@ export default function StoreNavigation() {
                                     فروشگاه دیگری برای نمایش وجود ندارد.
                                 </div>
                             )}
-
                         </div>
-
                     </div>
                 )}
 
             </div>
-
         </section>
     );
 }

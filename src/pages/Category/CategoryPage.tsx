@@ -1,10 +1,12 @@
 
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 
 import { products } from "../../data/products";
 import { getStoreNavigation } from "../../data/navigation";
 import { stores } from "../../data/stores";
 import ProductCard from "../../components/product/ProductCard";
+import { useStore } from "../../Context/StoreContext";
 
 import {
   getProductCategoryNames,
@@ -19,9 +21,36 @@ function CategoryPage() {
     categorySlug: string;
   }>();
 
+  const { activeStoreId, setActiveStoreId } = useStore();
+
   const currentStoreId = Number(storeId);
 
-  if (!storeId || !categorySlug || !Number.isInteger(currentStoreId)) {
+  const currentStore = stores.find(
+    (store) => store.id === currentStoreId
+  );
+
+  const storeCategories = getStoreNavigation(currentStoreId);
+
+  useEffect(() => {
+    if (
+      currentStore &&
+      activeStoreId !== currentStoreId
+    ) {
+      setActiveStoreId(currentStoreId);
+    }
+  }, [
+    currentStore,
+    currentStoreId,
+    activeStoreId,
+    setActiveStoreId
+  ]);
+
+  if (
+    !storeId ||
+    !categorySlug ||
+    !Number.isInteger(currentStoreId) ||
+    currentStoreId <= 0
+  ) {
     return (
       <div className="category-page" dir="rtl">
         <div className="category-message">
@@ -30,18 +59,6 @@ function CategoryPage() {
       </div>
     );
   }
-
-  const currentStore = stores.find(
-    (store) => store.id === currentStoreId
-  );
-
-  const storeCategories = getStoreNavigation(currentStoreId);
-
-  const categoryNames = getProductCategoryNames(
-    currentStoreId,
-    storeCategories,
-    categorySlug
-  );
 
   if (!currentStore) {
     return (
@@ -53,6 +70,12 @@ function CategoryPage() {
     );
   }
 
+  const categoryNames = getProductCategoryNames(
+    currentStoreId,
+    storeCategories,
+    categorySlug
+  );
+
   if (!categoryNames) {
     return (
       <div className="category-page" dir="rtl">
@@ -63,29 +86,27 @@ function CategoryPage() {
     );
   }
 
-  const selectedCategory = (() => {
-    const findCategory = (
-      categories: typeof storeCategories
-    ): (typeof storeCategories)[number] | undefined => {
-      for (const category of categories) {
-        if (category.slug === categorySlug) {
-          return category;
-        }
-
-        if (category.children?.length) {
-          const found = findCategory(category.children);
-
-          if (found) {
-            return found;
-          }
-        }
+  const findCategory = (
+    categories: typeof storeCategories
+  ): (typeof storeCategories)[number] | undefined => {
+    for (const category of categories) {
+      if (category.slug === categorySlug) {
+        return category;
       }
 
-      return undefined;
-    };
+      if (category.children?.length) {
+        const found = findCategory(category.children);
 
-    return findCategory(storeCategories);
-  })();
+        if (found) {
+          return found;
+        }
+      }
+    }
+
+    return undefined;
+  };
+
+  const selectedCategory = findCategory(storeCategories);
 
   const filteredProducts = products.filter((product) => {
     return (
@@ -137,10 +158,7 @@ function CategoryPage() {
         {filteredProducts.length > 0 ? (
           <section className="category-products">
             {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
+              <ProductCard key={product.id}  product={product} storeId={currentStoreId} />
             ))}
           </section>
         ) : (

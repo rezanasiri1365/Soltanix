@@ -1,15 +1,29 @@
 
 import { Link } from "react-router-dom";
+import { ShoppingCart, Search, UserRound, MapPin } from "lucide-react";
+
+import { useCart } from "../../../Context/CartContext";
 import "./Header.css";
 
 export default function Header() {
+    const { totalItems } = useCart();
+
     return (
         <header className="site-header">
 
             <div className="header-top">
                 <div className="container header-top-content">
-                    <span>تجربه خرید آسان از فروشگاه‌های معتبر</span>
+
+                    <div className="header-location">
+                        <MapPin size={16} />
+                        <span>موقعیت مکانی:</span>
+                        <Link to="/">
+                            انتخاب یا تغییر موقعیت
+                        </Link>
+                    </div>
+
                     <span>پشتیبانی و ارتباط با ما</span>
+
                 </div>
             </div>
 
@@ -25,20 +39,33 @@ export default function Header() {
                         type="text"
                         placeholder="جست‌وجوی محصول، برند یا فروشگاه..."
                     />
+
                     <button type="button" aria-label="جست‌وجو">
-                        🔍
+                        <Search size={20} />
                     </button>
                 </div>
 
                 <div className="header-actions">
+
                     <Link to="/login" className="login-button">
-                        ورود | ثبت‌نام
+                        <UserRound size={18} />
+                        <span>ورود | ثبت‌نام</span>
                     </Link>
 
                     <Link to="/cart" className="cart-button">
-                        🛒
+                        <span className="cart-icon-wrapper">
+                            <ShoppingCart size={23} />
+
+                            {totalItems > 0 && (
+                                <span className="cart-count">
+                                    {totalItems.toLocaleString("fa-IR")}
+                                </span>
+                            )}
+                        </span>
+
                         <span>سبد خرید</span>
                     </Link>
+
                 </div>
 
             </div>

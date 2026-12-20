@@ -27,10 +27,7 @@ function ProductTagSlider({ tag, storeId }: Props) {
 
       <div className="product-tag-slider-list">
         {tagProducts.map(product => (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
+          <ProductCard key={product.id} product={product} storeId={storeId} />
         ))}
       </div>
     </section>

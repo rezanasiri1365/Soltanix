@@ -25,7 +25,7 @@ export const stores: Store[] = [
   },
   {
     id: 2,
-    name: "هایپرمارکت ایرانیان",
+    name: "هایپر میوه سلطانی",
     slug: "iranian-hyper",
     description: "انواع مواد غذایی و محصولات مصرفی",
     rating: 4.8,
@@ -36,7 +36,7 @@ export const stores: Store[] = [
   },
   {
     id: 3,
-    name: "سوپرمارکت بهار",
+    name: "هایپر نان سلطانی",
     slug: "bahar",
     description: "مواد غذایی و محصولات تازه",
     rating: 4.7,
@@ -47,7 +47,7 @@ export const stores: Store[] = [
   },
   {
     id: 4,
-    name: "خواربارفروشی گلستان",
+    name: "هایپر لبنیات سلطانی",
     slug: "golestan",
     description: "حبوبات، برنج، روغن و اقلام اساسی",
     rating: 4.6,

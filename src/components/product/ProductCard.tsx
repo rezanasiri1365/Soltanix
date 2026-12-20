@@ -5,16 +5,20 @@ import "./ProductCard.css";
 
 interface Props {
     product: Product;
+    storeId: number;
 }
 
-function ProductCard({ product }: Props) {
+function ProductCard({ product, storeId }: Props) {
 
     const {
-        items,
+        getCartByStore,
         addToCart,
         increaseQuantity,
         decreaseQuantity
     } = useCart();
+
+    // سبد خرید فروشگاه متعلق به همین محصول
+    const items = getCartByStore(storeId);
 
     const cartItem = items.find(
         item => item.product.id === product.id
@@ -23,7 +27,19 @@ function ProductCard({ product }: Props) {
     const quantity = cartItem?.quantity ?? 0;
 
     const handleAddToCart = () => {
-        addToCart(product);
+
+        console.log("بررسی محصول:", {
+            productId: product.id,
+            productName: product.name,
+            storeId,
+            productStoreIds: product.storeIds,
+            isActive: product.isActive,
+            stock: product.stock
+        });
+
+        const result = addToCart(product, storeId);
+
+        console.log("نتیجه افزودن به سبد:", result);
     };
 
     return (
@@ -73,8 +89,8 @@ function ProductCard({ product }: Props) {
 
                 </div>
 
-                {/* وضعیت موجودی */}
                 {product.stock <= 0 ? (
+
                     <button
                         type="button"
                         className="cart-add-button disabled"
@@ -82,9 +98,9 @@ function ProductCard({ product }: Props) {
                     >
                         ناموجود
                     </button>
+
                 ) : quantity === 0 ? (
 
-                    /* افزودن به سبد خرید */
                     <button
                         type="button"
                         className="cart-add-button"
@@ -95,12 +111,13 @@ function ProductCard({ product }: Props) {
 
                 ) : (
 
-                    /* کنترل تعداد */
                     <div className="cart-quantity-control">
 
                         <button
                             type="button"
-                            onClick={() => increaseQuantity(product.id)}
+                            onClick={() =>
+                                increaseQuantity(product.id, storeId)
+                            }
                             disabled={quantity >= product.stock}
                             aria-label="افزایش تعداد"
                         >
@@ -113,7 +130,9 @@ function ProductCard({ product }: Props) {
 
                         <button
                             type="button"
-                            onClick={() => decreaseQuantity(product.id)}
+                            onClick={() =>
+                                decreaseQuantity(product.id, storeId)
+                            }
                             aria-label="کاهش تعداد"
                         >
                             −
