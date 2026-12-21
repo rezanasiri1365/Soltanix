@@ -8,6 +8,7 @@ export interface Store {
   deliveryTime: number;
   tag?: string;
   logo: string;
+  banner ?: string;
   isActive: boolean;
 }
 
@@ -21,6 +22,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "برگزیده در کیفیت",
     logo: "/images/stores/soltani.png",
+    banner: "/images/banners/soltani.webp",
     isActive: true
   },
   {
@@ -32,6 +34,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "پرفروش",
     logo: "/images/stores/iranian-hyper.png",
+    banner: "/images/banners/iranian-hyper.webp",
     isActive: true
   },
   {
@@ -43,6 +46,7 @@ export const stores: Store[] = [
     deliveryTime: 30,
     tag: "تازه و باکیفیت",
     logo: "/images/stores/bahar.png",
+    banner: "/images/banners/bahar.webp",
     isActive: true
   },
   {
@@ -54,6 +58,7 @@ export const stores: Store[] = [
     deliveryTime: 45,
     tag: "قیمت مناسب",
     logo: "/images/stores/golestan.png",
+    banner: "/images/banners/bahar.webp",
     isActive: true
   },
   {
@@ -65,6 +70,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "تنوع محصولات",
     logo: "/images/stores/shahrvand.png",
+    banner: "/images/banners/shahrvand.webp",
     isActive: true
   },
   {
@@ -76,6 +82,7 @@ export const stores: Store[] = [
     deliveryTime: 25,
     tag: "محصولات تازه",
     logo: "/images/stores/sabah.png",
+    banner: "/images/banners/sabah.webp", 
     isActive: true
   },
   {
@@ -87,6 +94,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "کیفیت ممتاز",
     logo: "/images/stores/nemoneh.png",
+    banner: "/images/banners/nemoneh.webp", 
     isActive: true
   },
   {
@@ -98,6 +106,7 @@ export const stores: Store[] = [
     deliveryTime: 30,
     tag: "تازه‌چین",
     logo: "/images/stores/beheshti.png",
+    banner: "/images/banners/beheshti.webp", 
     isActive: true
   },
   {
@@ -109,6 +118,7 @@ export const stores: Store[] = [
     deliveryTime: 35,
     tag: "محبوب",
     logo: "/images/stores/almas.png",
+    banner: "/images/banners/almas.webp", 
     isActive: true
   },
   {
@@ -120,6 +130,7 @@ export const stores: Store[] = [
     deliveryTime: 45,
     tag: "اقتصادی",
     logo: "/images/stores/amin.png",
+    banner: "/images/banners/sabzineh.webp", 
     isActive: true
   },
   {
@@ -131,6 +142,7 @@ export const stores: Store[] = [
     deliveryTime: 40,
     tag: "سلامت‌محور",
     logo: "/images/stores/sabzineh.png",
+    banner: "/images/banners/sabzineh.webp", 
     isActive: true
   },
   {
@@ -142,6 +154,7 @@ export const stores: Store[] = [
     deliveryTime: 50,
     tag: "سبد خرید کامل",
     logo: "/images/stores/khanevadeh.png",
+    banner: "/images/banners/khanevadeh.webp", 
     isActive: true
   }
 ];
