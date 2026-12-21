@@ -8,13 +8,16 @@ import App from "./App";
 
 import { StoreProvider } from "./Context/StoreContext";
 import { CartProvider } from "./Context/CartContext";
+import { AuthProvider } from "./Context/AuthContext";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <BrowserRouter basename={import.meta.env.BASE_URL}>
             <StoreProvider>
                 <CartProvider>
-                    <App />
+                     <AuthProvider>
+                        <App />
+                    </AuthProvider>
                 </CartProvider>
             </StoreProvider>
         </BrowserRouter>

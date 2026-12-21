@@ -221,3 +221,37 @@
     }
 }
 
+.customer-account {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.customer-account-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.customer-account .complete-profile-link,
+.customer-account .logout-button {
+    color: #d9364e;
+    font: inherit;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.customer-account .logout-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.customer-account .complete-profile-link:hover,
+.customer-account .logout-button:hover {
+    text-decoration: underline;
+}
