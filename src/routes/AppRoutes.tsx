@@ -10,43 +10,51 @@ import ProductDetailsPage from "../pages/Product/ProductDetailspage";
 import CartPages from "../pages/Cart/CartPages";
 import CategoryPage from "../pages/Category/CategoryPage";
 import NotFoundPage from "../pages/NotFound/NotFoundPage";
+
 import LoginPage from "../pages/Auth/LoginPage";
 import VerifyCodePage from "../pages/Auth/VerifyCodePage";
 import CompleteProfilePage from "../pages/Auth/CompleteProfilePage";
-import ProfilePage from "../pages/Auth/ProfilePage.tsx";
+import ProfilePage from "../pages/Auth/ProfilePage";
+
+import CheckoutPage from "../pages/Checkout/CheckoutPage";
 
 function AppRoutes() {
-  return (
-    <Routes>
-      {/* انتخاب موقعیت بدون Header فروشگاه */}
-      <Route path="/" element={<LocationRoute />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/verify-code" element={<VerifyCodePage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/complete-profile" element={<CompleteProfilePage />} />
-      {/* Layout مشترک فروشگاه */}
-      <Route element={<MainLayout />}>
-        <Route path="/home" element={<HomePages />} />
+    return (
+        <Routes>
+            {/* انتخاب موقعیت */}
+            <Route path="/" element={<LocationRoute />} />
 
-        <Route path="/store/:storeId" element={<StorePage />} />
+            {/* احراز هویت */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/verify-code" element={<VerifyCodePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/complete-profile" element={<CompleteProfilePage />} />
 
-        {/* صفحه محصولات هر دسته‌بندی */}
-        <Route
-          path="/store/:storeId/category/:categorySlug"
-          element={<CategoryPage />}
-        />
+            {/* Layout مشترک فروشگاه */}
+            <Route element={<MainLayout />}>
+                <Route path="/home" element={<HomePages />} />
 
-        <Route
-          path="/product/:productId"
-          element={<ProductDetailsPage />}
-        />
+                <Route path="/store/:storeId" element={<StorePage />} />
 
-        <Route path="/cart" element={<CartPages />} />
-      </Route>
+                <Route
+                    path="/store/:storeId/category/:categorySlug"
+                    element={<CategoryPage />}
+                />
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  );
+                <Route
+                    path="/product/:productId"
+                    element={<ProductDetailsPage />}
+                />
+
+                <Route path="/cart" element={<CartPages />} />
+
+                {/* تسویه حساب */}
+                <Route path="/checkout" element={<CheckoutPage />} />
+            </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+    );
 }
 
 export default AppRoutes;

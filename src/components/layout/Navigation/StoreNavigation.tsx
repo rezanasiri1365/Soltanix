@@ -1,163 +1,144 @@
 
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { stores } from "../../../data/stores";
 import { useStore } from "../../../Context/StoreContext";
 
 import "./StoreNavigation.css";
 
 export default function StoreNavigation() {
+
     const navigate = useNavigate();
 
-    const { activeStoreId, setActiveStoreId } = useStore();
+    const {
+        stores,
+        activeStoreId,
+        setActiveStoreId,
+        loading,
+        dataSource
+    } = useStore();
 
-    const [showOtherStores, setShowOtherStores] = useState(false);
-
-    // فروشگاه اصلی
-    const mainStore = stores.find(
-        store => store.id === 1 && store.isActive
+    // فقط فروشگاه‌های فعال
+    const activeStores = stores.filter(
+        store => store.isActive
     );
 
-    // سایر فروشگاه‌های فعال
-    const otherStores = stores.filter(
-        store => store.isActive && store.id !== 1
-    );
-
-    // وضعیت انتخاب فروشگاه‌های دیگر
-    const isOtherStoreActive = activeStoreId !== 1;
-
-    // انتخاب فروشگاه اصلی
-    const handleMainStore = () => {
-        if (!mainStore) return;
-
-        setActiveStoreId(mainStore.id);
-
-        setShowOtherStores(false);
-
-        navigate(`/store/${mainStore.id}`);
-    };
-
-    // نمایش سایر فروشگاه‌ها
-    const handleOtherStores = () => {
-        setShowOtherStores(true);
-    };
-
-    // انتخاب فروشگاه دیگر
+    // انتخاب فروشگاه
     const handleStoreSelect = (storeId: number) => {
-        const selectedStore = stores.find(
-            store => store.id === storeId && store.isActive
+
+        const selectedStore = activeStores.find(
+            store => store.id === storeId
         );
 
         if (!selectedStore) return;
 
         setActiveStoreId(selectedStore.id);
 
-        setShowOtherStores(true);
-
         navigate(`/store/${selectedStore.id}`);
     };
 
-    const showSubTabs = showOtherStores || isOtherStoreActive;
+    // وضعیت بارگذاری
+    if (loading && stores.length === 0) {
+
+        return (
+            <section
+                className="store-navigation"
+                dir="rtl"
+            >
+                <div className="container">
+                    <div className="store-navigation-loading">
+                        در حال دریافت فهرست فروشگاه‌ها...
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    // هیچ فروشگاهی موجود نیست
+    if (activeStores.length === 0) {
+
+        return (
+            <section
+                className="store-navigation"
+                dir="rtl"
+            >
+                <div className="container">
+                    <div className="store-navigation-empty">
+                        {dataSource === "none"
+                            ? "در حال حاضر امکان دریافت اطلاعات فروشگاه‌ها وجود ندارد."
+                            : "فروشگاه فعالی برای نمایش وجود ندارد."}
+                    </div>
+                </div>
+            </section>
+        );
+    }
 
     return (
-        <section className="store-navigation" dir="rtl">
+        <section
+            className="store-navigation"
+            dir="rtl"
+        >
             <div className="container">
 
-                {/* سطح اول: تب‌های اصلی */}
-                <div className="store-main-tabs" role="tablist">
+                <div
+                    className="store-navigation-list"
+                    role="tablist"
+                    aria-label="انتخاب فروشگاه"
+                >
 
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={!showSubTabs}
-                        className={`store-main-tab ${
-                            !showSubTabs ? "active" : ""
-                        }`}
-                        onClick={handleMainStore}
-                    >
-                        <span className="store-main-tab-icon">⌂</span>
+                    {activeStores.map(store => {
 
-                        <span>فروشگاه سلطانی</span>
+                        const isActive =
+                            activeStoreId === store.id;
 
-                        {!showSubTabs && (
-                            <span className="store-tab-indicator" />
-                        )}
-                    </button>
+                        return (
+                            <button
+                                key={store.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                className={`store-navigation-item ${
+                                    isActive ? "active" : ""
+                                }`}
+                                onClick={() =>
+                                    handleStoreSelect(store.id)
+                                }
+                            >
 
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={showSubTabs}
-                        aria-controls="other-stores-tabs"
-                        className={`store-main-tab ${
-                            showSubTabs ? "active" : ""
-                        }`}
-                        onClick={handleOtherStores}
-                    >
-                        <span className="store-main-tab-icon">▦</span>
+                                <span className="store-navigation-logo">
+                                    <img
+                                        src={store.logo}
+                                        alt={store.name}
+                                        loading="lazy"
+                                    />
+                                </span>
 
-                        <span>سایر فروشگاه‌ها</span>
+                                <span className="store-navigation-info">
 
-                        <span className="store-main-tab-count">
-                            {otherStores.length}
-                        </span>
-
-                        {showSubTabs && (
-                            <span className="store-tab-indicator" />
-                        )}
-                    </button>
-
-                </div>
-
-                {/* سطح دوم: زیرتب فروشگاه‌ها */}
-                {showSubTabs && (
-                    <div
-                        id="other-stores-tabs"
-                        className="store-sub-tabs-wrapper"
-                    >
-                        <div
-                            className="store-sub-tabs"
-                            role="tablist"
-                            aria-label="انتخاب فروشگاه"
-                        >
-                            {otherStores.map(store => (
-                                <button
-                                    key={store.id}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={
-                                        activeStoreId === store.id
-                                    }
-                                    className={`store-sub-tab ${
-                                        activeStoreId === store.id
-                                            ? "active"
-                                            : ""
-                                    }`}
-                                    onClick={() =>
-                                        handleStoreSelect(store.id)
-                                    }
-                                >
-                                    <span className="store-sub-tab-name">
+                                    <span className="store-navigation-name">
                                         {store.name}
                                     </span>
 
-                                    {activeStoreId === store.id && (
-                                        <span className="store-sub-tab-check">
-                                            ✓
-                                        </span>
-                                    )}
-                                </button>
-                            ))}
+                                    <span className="store-navigation-type">
+                                        {store.type === "main" && "فروشگاه اصلی"}
 
-                            {otherStores.length === 0 && (
-                                <div className="store-sub-tabs-empty">
-                                    فروشگاه دیگری برای نمایش وجود ندارد.
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                )}
+                                        {store.type === "branch" && "شعبه"}
+
+                                        {store.type === "specialty" && "فروشگاه تخصصی"}
+                                    </span>
+
+                                </span>
+
+                                {isActive && (
+                                    <span
+                                        className="store-navigation-indicator"
+                                    />
+                                )}
+
+                            </button>
+                        );
+                    })}
+
+                </div>
 
             </div>
         </section>

@@ -1,14 +1,23 @@
 
+/* =========================================
+   HEADER
+========================================= */
+
 .site-header {
     width: 100%;
     background: #ffffff;
     border-bottom: 1px solid #e8e8e8;
+    font-family: inherit;
 }
 
 .container {
     width: min(1200px, 94%);
     margin: 0 auto;
 }
+
+/* =========================================
+   HEADER TOP
+========================================= */
 
 .header-top {
     background: #263746;
@@ -19,127 +28,9 @@
 
 .header-top-content {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header-main {
-    min-height: 85px;
-    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-}
-
-.site-logo {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #263746;
-    font-size: 21px;
-    font-weight: 800;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    background: #ef4056;
-    color: white;
-    border-radius: 12px;
-    font-size: 23px;
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    flex: 1;
-    max-width: 570px;
-    height: 45px;
-    background: #f1f2f4;
-    border-radius: 9px;
-    overflow: hidden;
-}
-
-.search-box input {
-    flex: 1;
-    width: 100%;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    padding: 0 15px;
-    font-family: inherit;
-    font-size: 13px;
-}
-
-.search-box button {
-    width: 50px;
-    height: 100%;
-    border: none;
-    background: #ef4056;
-    color: white;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    white-space: nowrap;
-}
-
-.login-button,
-.cart-button {
-    text-decoration: none;
-    font-size: 13px;
-    color: #263746;
-    border: 1px solid #e2e2e2;
-    padding: 11px 13px;
-    border-radius: 8px;
-}
-
-.cart-button {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    border-color: #ef4056;
-    color: #ef4056;
-}
-
-@media (max-width: 768px) {
-    .header-main {
-        flex-wrap: wrap;
-        padding: 15px 0;
-        gap: 14px;
-    }
-
-    .site-logo {
-        font-size: 18px;
-    }
-
-    .search-box {
-        order: 3;
-        flex-basis: 100%;
-        max-width: none;
-    }
-
-    .header-actions {
-        gap: 6px;
-    }
-
-    .header-actions a {
-        font-size: 11px;
-        padding: 9px;
-    }
-
-    .header-top-content span:last-child {
-        display: none;
-    }
 }
 
 .header-location {
@@ -158,25 +49,150 @@
     text-decoration: underline;
 }
 
-.header-top-content {
+/* =========================================
+   HEADER MAIN
+========================================= */
+
+.header-main {
+    min-height: 85px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 25px;
 }
+
+/* =========================================
+   STORE LOGO
+========================================= */
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+    color: #263746;
+
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+.site-logo-image {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    max-width: 570px;
+    height: 45px;
+
+    background: #f1f2f4;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    padding: 0 15px;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.search-box button {
+    width: 50px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: #16834c;
+    color: white;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+    background: #126d3e;
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
+    white-space: nowrap;
 }
+
+/* Login & Cart */
 
 .login-button,
 .cart-button {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+
     text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+
+    color: #263746;
+    transition: all 0.2s ease;
 }
+
+.login-button:hover {
+    background: #f7faf8;
+    border-color: #b9d9c2;
+    color: #16834c;
+}
+
+.cart-button {
+    border-color: #16834c;
+    color: #16834c;
+}
+
+.cart-button:hover {
+    background: #edf7f0;
+}
+
+/* =========================================
+   CART
+========================================= */
 
 .cart-icon-wrapper {
     position: relative;
@@ -187,39 +203,27 @@
     position: absolute;
     top: -9px;
     right: -10px;
+
     min-width: 19px;
     height: 19px;
+
     padding: 0 4px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 20px;
     background: #e74c3c;
     color: white;
+
     font-size: 11px;
     font-weight: bold;
 }
 
-.search-box button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-@media (max-width: 600px) {
-    .header-top-content {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .header-location {
-        font-size: 12px;
-    }
-
-    .header-actions {
-        gap: 12px;
-    }
-}
+/* =========================================
+   CUSTOMER ACCOUNT
+========================================= */
 
 .customer-account {
     display: flex;
@@ -233,13 +237,14 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     white-space: nowrap;
 }
 
 .customer-account .complete-profile-link,
 .customer-account .logout-button {
-    color: #d9364e;
-    font: inherit;
+    color: #16834c;
+    font-family: inherit;
     font-size: 12px;
     text-decoration: none;
 }
@@ -254,4 +259,113 @@
 .customer-account .complete-profile-link:hover,
 .customer-account .logout-button:hover {
     text-decoration: underline;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header-main {
+        flex-wrap: wrap;
+        padding: 15px 0;
+        gap: 14px;
+    }
+
+    .site-logo {
+        font-size: 16px;
+    }
+
+    .site-logo-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .search-box {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .login-button,
+    .cart-button {
+        font-size: 11px;
+        padding: 9px;
+        gap: 5px;
+    }
+
+    .header-top-content > span:last-child {
+        display: none;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header-top-content {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-location {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .header-main {
+        gap: 12px;
+    }
+
+    .site-logo {
+        font-size: 14px;
+        gap: 7px;
+    }
+
+    .site-logo-image {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .login-button,
+    .cart-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .customer-account-links {
+        gap: 6px;
+    }
+
+    .customer-account .complete-profile-link,
+    .customer-account .logout-button {
+        font-size: 10px;
+    }
+
+    .search-box {
+        height: 42px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .login-button,
+    .cart-button,
+    .search-box button {
+        transition: none;
+    }
 }

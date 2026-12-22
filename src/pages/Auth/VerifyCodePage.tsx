@@ -1,14 +1,15 @@
-import { useState, type FormEvent } from "react";
+
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext";
 import "./LoginPage.css";
 
 function normalizeDigits(value: string): string {
     return value
-        .replace(/[۰-۹]/g, (digit) =>
+        .replace(/[۰-۹]/g, digit =>
             String(digit.charCodeAt(0) - 0x06F0)
         )
-        .replace(/[٠-٩]/g, (digit) =>
+        .replace(/[٠-٩]/g, digit =>
             String(digit.charCodeAt(0) - 0x0660)
         );
 }
@@ -25,11 +26,17 @@ export default function VerifyCodePage() {
         location.state as { mobile?: string } | null
     )?.mobile ?? "";
 
+    useEffect(() => {
+        if (!/^09[0-9]{9}$/.test(mobile)) {
+            navigate("/login", { replace: true });
+        }
+    }, [mobile, navigate]);
+
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (!/^09[0-9]{9}$/.test(mobile)) {
-            setError("شماره موبایل معتبر نیست. دوباره وارد شوید.");
+            navigate("/login", { replace: true });
             return;
         }
 
@@ -38,20 +45,26 @@ export default function VerifyCodePage() {
             return;
         }
 
-        // ورود آزمایشی؛ فعلاً هر کد ۴ رقمی پذیرفته می‌شود.
-        login(mobile);
+        // ورود آزمایشی؛ هر کد چهاررقمی پذیرفته می‌شود.
+        const isProfileCompleted = login(mobile);
 
-        navigate("/home", { replace: true });
+        if (isProfileCompleted) {
+            navigate("/home", { replace: true });
+        } else {
+            navigate("/complete-profile", { replace: true });
+        }
     };
 
     return (
         <div className="auth-page" dir="rtl">
             <div className="auth-container">
+
                 <div className="auth-logo">
                     <span>Soltanix</span>
                 </div>
 
                 <div className="auth-content">
+
                     <h1 style={{ textAlign: "center" }}>
                         تأیید شماره موبایل
                     </h1>
@@ -72,7 +85,9 @@ export default function VerifyCodePage() {
                         className="auth-form"
                         noValidate
                     >
-                        <label htmlFor="code">کد تأیید</label>
+                        <label htmlFor="code">
+                            کد تأیید
+                        </label>
 
                         <input
                             id="code"
@@ -83,7 +98,7 @@ export default function VerifyCodePage() {
                             dir="ltr"
                             maxLength={4}
                             value={code}
-                            onChange={(e) => {
+                            onChange={e => {
                                 setCode(
                                     normalizeDigits(e.target.value)
                                         .replace(/[^0-9]/g, "")
@@ -108,7 +123,10 @@ export default function VerifyCodePage() {
                             </p>
                         )}
 
-                        <button type="submit" className="auth-submit">
+                        <button
+                            type="submit"
+                            className="auth-submit"
+                        >
                             تأیید و ورود
                         </button>
                     </form>
@@ -116,6 +134,7 @@ export default function VerifyCodePage() {
                     <Link className="auth-back" to="/login">
                         تغییر شماره موبایل
                     </Link>
+
                 </div>
             </div>
         </div>

@@ -1,12 +1,15 @@
 import { StoreProvider } from "./Context/StoreContext";
 import AppRoutes from "./routes/AppRoutes";
+import { AuthProvider } from "./Context/AuthContext";
 
 import "./App.css";
 function App() {
     return (
-        <StoreProvider>
-            <AppRoutes />
-        </StoreProvider>
+        <AuthProvider>
+            <StoreProvider>
+                <AppRoutes />
+            </StoreProvider>
+        </AuthProvider>
     );
 }
 

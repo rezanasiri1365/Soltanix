@@ -27,7 +27,7 @@ interface AuthContextType {
     profile: CustomerProfile | null;
     isAuthenticated: boolean;
     isProfileCompleted: boolean;
-    login: (mobile: string) => void;
+    login: (mobile: string) => boolean;
     completeProfile: (profile: CustomerProfile) => void;
     logout: () => void;
 }
@@ -59,13 +59,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, [customer]);
 
-    const login = (mobile: string) => {
-        setCustomer({
+    const login = (mobile: string): boolean => {
+    const existingCustomer =
+        customer?.mobile === mobile ? customer : null;
+
+    const updatedCustomer: StoredCustomer =
+        existingCustomer ?? {
             mobile,
             profile: null,
-        });
-    };
+        };
 
+    setCustomer(updatedCustomer);
+
+    return !!updatedCustomer.profile;
+};
     const completeProfile = (profile: CustomerProfile) => {
         setCustomer(current => {
             if (!current) return current;
