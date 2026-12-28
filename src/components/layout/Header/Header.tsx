@@ -2,7 +2,6 @@
 import { Link } from "react-router-dom";
 import {
     ShoppingCart,
-    Search,
     UserRound,
     MapPin,
 } from "lucide-react";
@@ -10,7 +9,7 @@ import {
 import { useCart } from "../../../Context/CartContext";
 import { useAuth } from "../../../Context/AuthContext";
 import { useStore } from "../../../Context/StoreContext";
-
+import ProductSearch from "../../ProductSearch/ProductSearch";
 import "./Header.css";
 
 export default function Header() {
@@ -92,21 +91,8 @@ export default function Header() {
 
                 </Link>
 
-                {/* Search */}
                 <div className="search-box">
-
-                    <input
-                        type="text"
-                        placeholder="جست‌وجوی محصول، برند یا فروشگاه..."
-                    />
-
-                    <button
-                        type="button"
-                        aria-label="جست‌وجو"
-                    >
-                        <Search size={20} />
-                    </button>
-
+                    <ProductSearch scope="all" />
                 </div>
 
                 {/* Header Actions */}

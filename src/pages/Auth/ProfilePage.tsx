@@ -1,7 +1,5 @@
 import { Link, Navigate, useNavigate } from "react-router-dom";
-
 import { useAuth } from "../../Context/AuthContext";
-
 import "./ProfilePage.css";
 
 export default function ProfilePage() {
@@ -13,16 +11,19 @@ export default function ProfilePage() {
         logout
     } = useAuth();
 
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate("/login", { replace: true });
+    };
+
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
     }
-    const navigate = useNavigate();
-
-    const handleLogout = () => {logout();navigate("/login", { replace: true });};
 
     return (
         <section className="profile-page" dir="rtl">
-
             <div className="profile-card">
 
                 <h1>حساب کاربری</h1>
@@ -36,7 +37,6 @@ export default function ProfilePage() {
                     <>
                         <div className="profile-field">
                             <span>نام و نام خانوادگی</span>
-
                             <strong>
                                 {profile.firstName} {profile.lastName}
                             </strong>
@@ -44,9 +44,11 @@ export default function ProfilePage() {
 
                         <div className="profile-field">
                             <span>استان و شهر</span>
-
                             <strong>
-                                {[profile.address.province, profile.address.city]
+                                {[
+                                    profile.address.province,
+                                    profile.address.city
+                                ]
                                     .filter(Boolean)
                                     .join("، ") || "ثبت نشده"}
                             </strong>
@@ -54,7 +56,6 @@ export default function ProfilePage() {
 
                         <div className="profile-field">
                             <span>آدرس محل تحویل</span>
-
                             <strong>
                                 {profile.address.description}
                             </strong>
@@ -63,7 +64,6 @@ export default function ProfilePage() {
                         {profile.address.postalCode && (
                             <div className="profile-field">
                                 <span>کد پستی</span>
-
                                 <strong>
                                     {profile.address.postalCode}
                                 </strong>
@@ -87,12 +87,17 @@ export default function ProfilePage() {
                             : "تکمیل ثبت‌نام"}
                     </Link>
 
-                    <button    type="button"    className="profile-logout-button"    onClick={handleLogout}>    خروج از حساب کاربری</button>
+                    <button
+                        type="button"
+                        className="profile-logout-button"
+                        onClick={handleLogout}
+                    >
+                        خروج از حساب کاربری
+                    </button>
 
                 </div>
 
             </div>
-
         </section>
     );
 }

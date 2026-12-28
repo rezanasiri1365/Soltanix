@@ -81,3 +81,9 @@
         gap: 12px;
     }
 }
+.store-search-section {
+    width: 100%;
+    margin: 20px 0;
+    position: relative;
+    z-index: 10;
+}

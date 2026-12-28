@@ -5,7 +5,6 @@ import { products } from "../../data/products";
 import { stores } from "../../data/stores";
 import { useStore } from "../../Context/StoreContext";
 import ProductCard from "../../components/product/ProductCard";
-
 import "./StorePage.css";
 
 function StorePage() {
@@ -63,6 +62,7 @@ function StorePage() {
                     </p>
                 </div>
             )}
+          
 
             {storeProducts.length === 0 ? (
                 <div className="store-placeholder">

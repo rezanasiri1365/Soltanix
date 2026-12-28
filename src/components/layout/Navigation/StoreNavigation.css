@@ -1,12 +1,8 @@
 
-/* =========================================
-   STORE NAVIGATION
-========================================= */
-
 .store-navigation {
     width: 100%;
     position: relative;
-    z-index: 110;
+    z-index: 200;
     background: #ffffff;
     border-bottom: 1px solid #e6ece8;
     font-family: inherit;
